@@ -49,9 +49,12 @@
 </div>
 <footer>Grand Campaign Command Suite &bull; Created by PaedDr. Tóth Attila</footer>
 <script>
-  const repo = "https://github.com" + "tattilat/grand-campaign-command-suite";
-  document.getElementById("btn-dl").href = repo + "/releases/latest";
-  document.getElementById("btn-rel").href = repo + "/releases";
+  const u = window.location.hostname.split(".")[0];
+  const r = window.location.pathname.split("/")[1];
+  const base = window.location.protocol + "https://github.com" + u + "/" + r;
+  document.getElementById("btn-dl").setAttribute("href", base + "/releases/latest");
+  document.getElementById("btn-rel").setAttribute("href", base + "/releases");
 </script>
+
 </body>
 </html>
