@@ -9,14 +9,14 @@ A complete, bilingual (**English / Hungarian**) operational campaign layer desig
 ## 📥 Download & Quick Start (Windows)
 No Python installation is required—the suite is packaged as a standalone Windows executable:
 
-1. Go to the **[Releases](../../releases/latest)** section on the right sidebar and download **`GrandCampaignSuite_v12_Windows.zip`**.
+1. Go to the **[Releases](../../releases/latest)** section on the right sidebar and download **`GrandCampaignSuite_v13_Windows.zip`**.
 2. Extract the ZIP archive into a folder.
 3. Keep the **`maps/`** folder in the same directory as the executable.
 4. Double-click **`GrandCampaignSuite_v13.exe`** to launch.
 
 ---
 
-## 🎮 Supported Wargames (9 Engines)
+## 🎮 Supported Wargames (10 Engines)
 * **Steel Panthers Series:** `winSPWW2` (1930–46), `winSPMBT` (1946–2025+), `SPWaW` (1930–49)
 * **Combat Mission 1 Series:** `CM: Beyond Overlord`, `CM: Barbarossa to Berlin`, `CM: Afrika Korps`
 * **Campaign Series:** `CS: East Front`, `CS: West Front`, `CS: Rising Sun`
