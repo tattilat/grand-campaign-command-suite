@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Campaign Command Suite v13.0 – User Manual</title>
+  <style>
+    :root {
+      --bg: #141613;
+      --panel: #1f221d;
+      --card: #282c25;
+      --accent: #e5c07b;
+      --accent2: #7ec4cf;
+      --warn: #e06c75;
+      --ok: #98c379;
+      --text: #e2e6da;
+      --muted: #9ea495;
+      --border: #3a3f35;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Consolas, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(180deg, #1b1e19 0%, #141613 100%);
+      border-bottom: 2px solid var(--accent);
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--card);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 14px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    h1 { color: #ffffff; font-size: 2.1rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 1rem; }
+    .nav-bar {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-bar a {
+      color: var(--accent2);
+      text-decoration: none;
+      margin: 0 10px;
+      font-size: 0.88rem;
+      font-weight: bold;
+    }
+    .nav-bar a:hover { color: var(--accent); }
+    .container { max-width: 1060px; margin: 0 auto; padding: 28px 20px; }
+    h2 {
+      color: var(--accent);
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+      margin: 34px 0 16px;
+      font-size: 1.45rem;
+    }
+    h3 { color: var(--accent2); margin: 18px 0 8px; font-size: 1.12rem; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    ul, ol { padding-left: 22px; margin-top: 6px; }
+    li { margin-bottom: 6px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th { background: var(--card); color: var(--accent); }
+    code {
+      background: #0e100d;
+      color: var(--ok);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+    }
+    .tag-warn { color: var(--warn); font-weight: bold; }
+    .tag-ok { color: var(--ok); font-weight: bold; }
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 26px;
+      color: var(--muted);
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">VERSION 13.0 &bull; COMPLETE USER &amp; OPERATIONAL MANUAL</div>
+  <h1>Grand Campaign Command Suite</h1>
+  <p class="subtitle">Operational Meta-Campaign System &amp; Battle Generator for Tactical Wargames &bull; Created by PaedDr. Tóth Attila</p>
+</header>
+
+<nav class="nav-bar">
+  <a href="index.html">&larr; Main Page</a>
+  <a href="#games">1. Games &amp; Campaigns</a>
+  <a href="#turn">2. Turn Cycle</a>
+  <a href="#supply">3. Supply &amp; Weather</a>
+  <a href="#command">4. Commanders &amp; Cards</a>
+  <a href="#battles">5. Battles &amp; WarCab</a>
+  <a href="#editor">6. Editor &amp; Generator</a>
+</nav>
+
+<div class="container">
+
+  <h2 id="games">1. System Overview &amp; Supported Engines (10 Games)</h2>
+  <div class="card">
+    <p><strong>Grand Campaign Command Suite v13.0</strong> is a standalone operational meta-campaign layer that links individual tactical wargame battles into a continuous, dynamic grand campaign. It manages supply lines, encirclements, seasonal weather, fortifications, named commanders, command cards, and battle generators tailored to each game engine's exact setup screen.</p>
+    <p style="margin-top:10px;"><strong>Windows Launch:</strong> Extract the downloaded ZIP archive, keep the <code>maps/</code> folder in the same directory as <code>GrandCampaignSuite.exe</code>, and double-click the executable (no Python installation required).</p>
+  </div>
+
+  <div class="card">
+    <h3>1.1. Supported Tactical Wargames &amp; Briefing Cards</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Game Title</th>
+          <th>Era</th>
+          <th>Tailored Battle Generator Features</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>WW2</code></td><td><strong>winSPWW2</strong></td><td>1930–1946</td><td>Battle Generator points, Troop Quality %, Air Sorties, map height/width.</td></tr>
+        <tr><td><code>MBT</code></td><td><strong>winSPMBT</strong></td><td>1946–2025+</td><td>Modern points, Air/Helo branch, Night Battle (IR/Thermal), EW Jamming.</td></tr>
+        <tr><td><code>SPWaW</code></td><td><strong>Steel Panthers: World at War</strong></td><td>1930–1949</td><td>Main Screen + Realism Preferences (Command Control, Mines, Air Sections).</td></tr>
+        <tr><td><code>SW</code></td><td><strong>Steel Wolverines</strong></td><td>2030</td><td>Skirmish Setup LP Budget (Platoon–Battalion), Enemy Strength %, Readiness.</td></tr>
+        <tr><td><code>CMBO</code></td><td><strong>CM: Beyond Overlord</strong></td><td>1944–1945</td><td>Quick Battle point scale + Play Balance % handicap, Force Type.</td></tr>
+        <tr><td><code>CMBB</code></td><td><strong>CM: Barbarossa to Berlin</strong></td><td>1941–1945</td><td>Quick Battle + Eastern region, temperature, deep snow/mud settings.</td></tr>
+        <tr><td><code>CMAK</code></td><td><strong>CM: Afrika Korps</strong></td><td>1940–1945</td><td>Quick Battle + North Africa/Italy region, dust/heat ground parameters.</td></tr>
+        <tr><td><code>CSEF</code></td><td><strong>Campaign Series: East Front</strong></td><td>1941–1945</td><td>Random Battle company–division scale, visibility (hexes), turn length.</td></tr>
+        <tr><td><code>CSWF</code></td><td><strong>Campaign Series: West Front</strong></td><td>1940–1945</td><td>Random Battle Western Front organization scales and ground conditions.</td></tr>
+        <tr><td><code>CSRS</code></td><td><strong>Campaign Series: Rising Sun</strong></td><td>1937–1945</td><td>Random Battle Pacific island and jungle warfare parameters.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>1.2. Built-in Operational Campaigns (14 Scenarios)</h3>
+    <ul>
+      <li><strong>winSPWW2:</strong> <em>1941 Eastern Front (Barbarossa)</em>, <em>1944 Hungary (Great Plain &amp; Budapest)</em></li>
+      <li><strong>winSPMBT:</strong> <em>1985 Fulda Gap</em>, <em>1973 Yom Kippur War</em>, <em>2024–2026 Russo-Ukrainian War (Donbas &amp; Kharkiv)</em></li>
+      <li><strong>SPWaW:</strong> <em>1942 Guadalcanal &amp; Pacific</em>, <em>1948 Arab–Israeli War</em></li>
+      <li><strong>Steel Wolverines (SW):</strong> <em>2030 Suwałki Gap (RUS FED vs. NATO/Poland-Lithuania)</em></li>
+      <li><strong>Combat Mission 1:</strong> <em>1944 Normandy (CMBO)</em>, <em>1942 Don Bend &amp; Stalingrad (CMBB)</em>, <em>1941 North Africa &amp; Tobruk (CMAK)</em></li>
+      <li><strong>Campaign Series:</strong> <em>1943 Battle of Kursk (CSEF)</em>, <em>1944 Battle of the Bulge (CSWF)</em>, <em>1945 Battle of Okinawa (CSRS)</em></li>
+    </ul>
+  </div>
+  <h2 id="turn">2. Operational Turn Cycle &amp; Reading the Map</h2>
+  <div class="card">
+    <h3>2.1. The 4 Sequential Phases of a Turn</h3>
+    <p>All operational actions and battles must be completed <strong>before</strong> clicking <strong><code>NEXT TURN &gt;&gt;</code></strong> in the top-right corner:</p>
+    <ol>
+      <li><strong>Logistics &amp; Preparation:</strong> Purchase reinforcements (RP), build fortifications, appoint commanders, rest exhausted garrisons (<code>REST</code>), or play Command Cards (<code>1 CP</code>).</li>
+      <li><strong>Maneuver &amp; Bombardment:</strong> Soften adjacent enemy forts with Ranged Bombardment (<code>200 RP</code>), then execute troop movements. Entering an enemy-held city marks it with a <strong>yellow border</strong>.</li>
+      <li><strong>Resolve Battles:</strong> Fight every yellow-bordered contested sector using the Battle Briefing Card + Record Manual Battle, or Auto-Resolve.</li>
+      <li><strong>End Turn:</strong> Advances the calendar, collects RP income, and runs the strategic AI and scripted historical triggers. In PBEM mode, saves the handover file for your opponent.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>2.2. Map Indicators &amp; Turn Overlays</h3>
+    <ul>
+      <li><strong>City Tags:</strong> <code>[HQ]</code> = Headquarters, <code>[F1..F3]</code> = Fortification Level, <code>&#9733;</code> = Named Commander.</li>
+      <li><strong>Sector Node Borders:</strong>
+        <ul>
+          <li><strong>White outer ring:</strong> Currently selected sector.</li>
+          <li><strong>Yellow border:</strong> Active contested battle! (Forces from both sides present.)</li>
+          <li><strong>Blue border:</strong> Garrison has already moved or rested this turn.</li>
+          <li><strong>Dashed white border:</strong> <span class="tag-warn">CUT OFF</span> (no friendly path back to an HQ).</li>
+        </ul>
+      </li>
+      <li><strong>Turn Overlays (Toggle ON/OFF in top bar):</strong> Numbered movement arrows (<code>1, 2...</code>), bomb icons for ranged barrages, and yellow starbursts with crossed swords (<code>#1</code>) at pending battle locations.</li>
+    </ul>
+  </div>
+
+  <h2 id="supply">3. Supply Network, Weather &amp; Ammo/Fuel</h2>
+  <div class="card">
+    <h3>3.1. Supply Lines &amp; Encirclement (Pocket Surrender)</h3>
+    <p>A city is supplied if it has an unbroken chain of friendly cities connecting back to at least one friendly <code>[HQ]</code>. If a city is cut off:</p>
+    <ul>
+      <li>Generates <strong>0 RP</strong> income at turn end.</li>
+      <li>Cannot purchase reinforcements, forts, commanders, or use Rest &amp; Resupply.</li>
+      <li>Defenders suffer a <strong>-40% combat penalty</strong>.</li>
+      <li>During Winter (<code>Snow</code>) turns, cut-off forces lose <strong>10% per turn</strong> to winter attrition.</li>
+      <li><span class="tag-warn">POCKET SURRENDER:</span> If a cut-off force loses a battle with no friendly neighbor to retreat to, it <strong>surrenders</strong>&mdash;granting <strong>25%</strong> of its point value as RP loot to the victor!</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>3.2. Weather Forecast &amp; Ammo/Fuel Reserves</h3>
+    <ul>
+      <li><strong>Weather Forecast (<code>[Next: Clear/Mud/Snow]</code> in top bar):</strong>
+        <ul>
+          <li><strong>Summer / Clear:</strong> Full visibility (24 hexes) and full air effectiveness.</li>
+          <li><strong>Autumn / Spring &ndash; Mud (Rain/Mud):</strong> Moving units have a <strong>45% chance to bog down</strong> and lose their move.</li>
+          <li><strong>Winter &ndash; Snow:</strong> Visibility drops to 12 hexes, and cut-off units suffer winter attrition.</li>
+        </ul>
+      </li>
+      <li><strong>Ammo &amp; Fuel (0&ndash;100%):</strong> Movement costs <code>-20%</code>, battles cost <code>-25%</code>, and Forced March costs <code>-15%</code>. <strong>Below 30%, forces cannot move/attack</strong> and suffer a <code>-25%</code> penalty on defense. Supplied garrisons recover <code>+15%</code> per turn; clicking <strong><code>REST (+35% AMMO)</code></strong> immediately restores <code>+35%</code>.</li>
+    </ul>
+  </div>
+  <h2 id="command">4. Fortifications, Commanders &amp; Command Cards</h2>
+  <div class="card">
+    <h3>4.1. Fortifications, Named Leaders &amp; Ranged Bombardment</h3>
+    <ul>
+      <li><strong>Fortify (<code>300 RP</code>):</strong> Upgrade defenses from Lv.1 to Lv.3 (<code>+12% / +24% / +36%</code> Auto-Resolve bonus and <code>+500 / +1000 / +1500</code> extra defender points in the Battle Generator for mines, bunkers, and wire).</li>
+      <li><strong>Commanders (<code>500 RP</code>):</strong> Named leaders move alongside your task force:
+        <ul>
+          <li><code>Armor Ace</code>: +15% armored attack/defense strength.</li>
+          <li><code>Defense Expert</code>: +15% infantry defense and discounted <strong>200 RP</strong> fortifications.</li>
+          <li><code>Artillery Master</code>: +20% artillery firepower.</li>
+          <li><code>Logistics Master</code>: +25% extra RP income from the stationed city.</li>
+        </ul>
+      </li>
+      <li><strong>Ranged Bombardment (<code>200 RP</code>):</strong> Fire from a sector with at least <code>300 pt</code> of Artillery or Air into an adjacent enemy city&mdash;inflicting losses and reducing its fortification level by <strong>1</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>4.2. Command Cards (1 CP) &amp; Special Operations</h3>
+    <p>Each side receives <code>+1 Command Point (CP, max 3)</code> per turn for 3 tactical cards:</p>
+    <ul>
+      <li><strong>Camouflage (Maskirovka):</strong> Hides the sector's garrison from <em>Fog of War</em> for 1 turn.</li>
+      <li><strong>Forced March:</strong> Allows an already-moved friendly force to act a second time this turn (<code>-15%</code> Ammo).</li>
+      <li><strong>Recon Flight:</strong> Reveals an enemy sector's exact forces and commander through Fog of War.</li>
+      <li><strong>Special Operations (for RP):</strong> <em>Partisan Raid</em> (350 RP &ndash; cuts supply), <em>Airborne Assault</em> (600 RP &ndash; captures an empty city), <em>EW Jamming</em> (450 RP, MBT/SW &ndash; disables defender artillery and air support).</li>
+    </ul>
+  </div>
+
+  <h2 id="battles">5. Fighting Battles, WarCab &amp; Loss Calculator</h2>
+  <div class="card">
+    <ol>
+      <li><strong>1. Battle Briefing Card:</strong> Click on a yellow-bordered contested city. The card outputs exact parameters tailored to your chosen game (e.g., <code>FORCE SCALE</code>, <code>ENEMY STRENGTH %</code>, and <code>READINESS</code> for <em>Steel Wolverines</em>; <code>Battle Size</code> and <code>Play Balance %</code> for <em>Combat Mission</em>).</li>
+      <li><strong>AI Purchase Trick (Steel Panthers):</strong> Set both sides to <code>HUMAN</code> in the Battle Generator, purchase both your own and the AI's forces per the card, then press <code>F9</code> on Turn 1 to switch Player 2 back to <code>COMPUTER (AI)</code>.</li>
+      <li><strong>2. Record Manual Battle:</strong>
+        <ul>
+          <li><strong>Paste Screenshot:</strong> Press <code>PrtScn</code> on the game's end screen and paste it directly next to the input fields!</li>
+          <li><strong>Losses Calculator:</strong> Enter lost <em>Men</em>, <em>AFVs</em>, and <em>Artillery</em> counts&mdash;the app automatically deducts their point values.</li>
+          <li><strong>WarCab Import (SPWW2 / SPMBT / SPWaW):</strong> Paste from clipboard or load a <code>.txt/.csv</code> WarCab report to populate surviving points in one click.</li>
+        </ul>
+      </li>
+      <li><strong>3. Auto-Resolve Battle:</strong> Instantly calculates combat results based on terrain, experience, fortifications, commanders, and weather.</li>
+    </ol>
+  </div>
+
+  <h2 id="editor">6. Campaign Editor, Procedural Generator &amp; Tools</h2>
+  <div class="card">
+    <ul>
+      <li><strong>OOB Roster, Timeline &amp; Export AAR:</strong> Open a complete Order of Battle list of your cities, watch turn-by-turn map playback (<em>Timeline</em>), or export a full plain-text After Action Report (<em>Export AAR</em>).</li>
+      <li><strong>Campaign Editor (Menu 3):</strong> Load custom <code>4:3</code> map images, drag cities with the mouse, and create <strong>Scripted Historical Triggers</strong> (reinforcements or RP tied to dates or city captures).</li>
+      <li><strong>Procedural Scenario (Menu 4):</strong> Generates a complete military topographic staff map (contours, rivers, railroads, MGRS grid) with balanced cities, commanders, and triggers.</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  Grand Campaign Command Suite v13.0 &bull; Created by PaedDr. Tóth Attila &bull; <a href="index.html" style="color:#e5c07b;">Back to Main Page</a>
+</footer>
+
+</body>
+</html>
