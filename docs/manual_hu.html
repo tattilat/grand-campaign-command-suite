@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Campaign Command Suite v13.0 – Magyar Kézikönyv</title>
+  <style>
+    :root {
+      --bg: #141613;
+      --panel: #1f221d;
+      --card: #282c25;
+      --accent: #e5c07b;
+      --accent2: #7ec4cf;
+      --warn: #e06c75;
+      --ok: #98c379;
+      --text: #e2e6da;
+      --muted: #9ea495;
+      --border: #3a3f35;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Consolas, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(180deg, #1b1e19 0%, #141613 100%);
+      border-bottom: 2px solid var(--accent);
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--card);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 4px 14px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    h1 { color: #ffffff; font-size: 2.1rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 1rem; }
+    .nav-bar {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-bar a {
+      color: var(--accent2);
+      text-decoration: none;
+      margin: 0 10px;
+      font-size: 0.88rem;
+      font-weight: bold;
+    }
+    .nav-bar a:hover { color: var(--accent); }
+    .container { max-width: 1060px; margin: 0 auto; padding: 28px 20px; }
+    h2 {
+      color: var(--accent);
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+      margin: 34px 0 16px;
+      font-size: 1.45rem;
+    }
+    h3 { color: var(--accent2); margin: 18px 0 8px; font-size: 1.12rem; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    ul, ol { padding-left: 22px; margin-top: 6px; }
+    li { margin-bottom: 6px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+    }
+    th { background: var(--card); color: var(--accent); }
+    code {
+      background: #0e100d;
+      color: var(--ok);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, monospace;
+    }
+    .tag-warn { color: var(--warn); font-weight: bold; }
+    .tag-ok { color: var(--ok); font-weight: bold; }
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 26px;
+      color: var(--muted);
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="badge">VERZIÓ 13.0 &bull; TELJES FELHASZNÁLÓI ÉS HADMŰVELETI KÉZIKÖNYV</div>
+  <h1>Grand Campaign Command Suite</h1>
+  <p class="subtitle">Stratégiai kampányrendszer és csatagenerátor taktikai wargame-ekhez &bull; Készítette: PaedDr. Tóth Attila</p>
+</header>
+
+<nav class="nav-bar">
+  <a href="index.html">&larr; Főoldal</a>
+  <a href="#games">1. Játékok &amp; Hadjáratok</a>
+  <a href="#turn">2. Kör menete</a>
+  <a href="#supply">3. Utánpótlás &amp; Időjárás</a>
+  <a href="#command">4. Tábornokok &amp; Kártyák</a>
+  <a href="#battles">5. Csaták &amp; WarCab</a>
+  <a href="#editor">6. Szerkesztő &amp; Generátor</a>
+</nav>
+
+<div class="container">
+
+  <h2 id="games">1. Rendszeráttekintés és Támogatott Játékok (10 Motor)</h2>
+  <div class="card">
+    <p>A <strong>Grand Campaign Command Suite v13.0</strong> egy önálló hadműveleti kampányréteg, amely összeköti a taktikai wargame-ek egyedi csatáit egyetlen, dinamikus hadjárattá. Kezeli az utánpótlási vonalakat, a bekerítéseket, az évszakok változását, az erődítéseket, a nevesített tábornokokat, a parancsnoki kártyákat és az egyes játékok pontos beállításaihoz igazított csatagenerátorokat.</p>
+    <p style="margin-top:10px;"><strong>Indítás Windows alatt:</strong> Csomagold ki a letöltött ZIP fájlt, tartsd a <code>maps/</code> mappát a <code>GrandCampaignSuite.exe</code> mellett, majd indítsd el az <code>.exe</code> fájlt (nem igényel Python telepítést).</p>
+  </div>
+
+  <div class="card">
+    <h3>1.1. A 10 támogatott taktikai játék és csatagenerátor</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Kód</th>
+          <th>Játék címe</th>
+          <th>Korszak</th>
+          <th>Csatageneráló kártya sajátosságai</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>WW2</code></td><td><strong>winSPWW2</strong></td><td>1930–1946</td><td>Battle Generator pontok, Troop Quality %, Air Sorties, térképméret.</td></tr>
+        <tr><td><code>MBT</code></td><td><strong>winSPMBT</strong></td><td>1946–2025+</td><td>Modern pontok, Air/Helo ág, éjjeli csata (IR/Thermal), EW zavarás.</td></tr>
+        <tr><td><code>SPWaW</code></td><td><strong>Steel Panthers: World at War</strong></td><td>1930–1949</td><td>Main Screen + Realism Preferences (Command Control, Mines, Air Sections).</td></tr>
+        <tr><td><code>SW</code></td><td><strong>Steel Wolverines</strong></td><td>2030</td><td>Skirmish Setup LP-költségvetés (Platoon–Battalion), Enemy Strength %, Readiness.</td></tr>
+        <tr><td><code>CMBO</code></td><td><strong>CM: Beyond Overlord</strong></td><td>1944–1945</td><td>Quick Battle alap pontskála + Play Balance % hendikep, Force Type.</td></tr>
+        <tr><td><code>CMBB</code></td><td><strong>CM: Barbarossa to Berlin</strong></td><td>1941–1945</td><td>Quick Battle + Keleti régió, hőmérséklet, mély hó/sár beállítások.</td></tr>
+        <tr><td><code>CMAK</code></td><td><strong>CM: Afrika Korps</strong></td><td>1940–1945</td><td>Quick Battle + Észak-Afrika/Olaszország régió, por/hőség paraméterek.</td></tr>
+        <tr><td><code>CSEF</code></td><td><strong>Campaign Series: East Front</strong></td><td>1941–1945</td><td>Random Battle század–hadosztály lépték, látótávolság (hex), körszám.</td></tr>
+        <tr><td><code>CSWF</code></td><td><strong>Campaign Series: West Front</strong></td><td>1940–1945</td><td>Random Battle nyugati frontos alakulat-léptékek és talajviszonyok.</td></tr>
+        <tr><td><code>CSRS</code></td><td><strong>Campaign Series: Rising Sun</strong></td><td>1937–1945</td><td>Random Battle csendes-óceáni sziget- és dzsungelharc beállítások.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>1.2. Beépített hadjáratok (14 kampány)</h3>
+    <ul>
+      <li><strong>winSPWW2:</strong> <em>1941 Keleti Front (Barbarossa)</em>, <em>1944 Magyarország (Alföld &amp; Budapest)</em></li>
+      <li><strong>winSPMBT:</strong> <em>1985 Fulda-rés</em>, <em>1973 Jom Kippuri Háború</em>, <em>2024–2026 Ukrajnai Háború (Donbasz &amp; Harkiv)</em></li>
+      <li><strong>SPWaW:</strong> <em>1942 Guadalcanal &amp; Csendes-óceán</em>, <em>1948 Arab–Izraeli Háború</em></li>
+      <li><strong>Steel Wolverines (SW):</strong> <em>2030 Suwałki-folyosó (RUS FED vs. NATO/Lengyelország-Litvánia)</em></li>
+      <li><strong>Combat Mission 1:</strong> <em>1944 Normandia (CMBO)</em>, <em>1942 Don-kanyar &amp; Sztálingrád (CMBB)</em>, <em>1941 Észak-Afrika &amp; Tobruk (CMAK)</em></li>
+      <li><strong>Campaign Series:</strong> <em>1943 Kurszki Csata (CSEF)</em>, <em>1944 Ardenneki Offenzíva (CSWF)</em>, <em>1945 Okinava Ostroma (CSRS)</em></li>
+    </ul>
+  </div>
+
+  <h2 id="turn">2. A Hadműveleti Kör Menete és a Térkép</h2>
+  <div class="card">
+    <h3>2.1. Egy kör 4 egymást követő fázisa</h3>
+    <p>Minden műveletet és csatát még a jobb felső sarokban található <strong><code>KÖR LÉPTETÉSE &gt;&gt;</code></strong> gomb megnyomása előtt kell elvégezned:</p>
+    <ol>
+      <li><strong>Logisztika és előkészítés:</strong> Vásárolj erősítéseket (RP), építs erődítést, nevezz ki parancsnokot, pihentesd a kimerült csapatokat (<code>PIHENÉS</code>), vagy játssz ki Parancsnoki Kártyát (<code>1 CP</code>).</li>
+      <li><strong>Manőver és tűzcsapás:</strong> Puhítsd meg a szomszédos ellenséges erődöket távolsági tűzcsapással (<code>200 RP</code>), majd indítsd el a csapatmozgásokat. Ha ellenséges városba lépsz, a város <strong>sárga keretet</strong> kap.</li>
+      <li><strong>Csaták megvívása:</strong> Minden sárga keretes városban vívd meg az ütközetet a Csatageneráló kártya + Kézi csata rögzítése, vagy az Automatikus csata segítségével.</li>
+      <li><strong>Kör lezárása:</strong> Lép a naptár, megérkeznek az RP bevételek, lefut a stratégiai AI és a történelmi események. PBEM módban itt mentheted el a fájlt az ellenfelednek.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>2.2. A térkép jelölései és műveleti rétegek</h3>
+    <ul>
+      <li><strong>Jelölések a városnevek mellett:</strong> <code>[HQ]</code> = Főhadiszállás, <code>[F1..F3]</code> = Erődítési szint, <code>&#9733;</code> = Nevesített parancsnok.</li>
+      <li><strong>Városkörök keretei:</strong>
+        <ul>
+          <li><strong>Fehér külső gyűrű:</strong> Aktuálisan kijelölt szektor.</li>
+          <li><strong>Sárga keret:</strong> Aktív ütközet! (Mindkét fél csapatai jelen vannak.)</li>
+          <li><strong>Kék keret:</strong> A helyőrség ebben a körben már mozgott vagy pihent.</li>
+          <li><strong>Szaggatott fehér kör:</strong> <span class="tag-warn">ELVÁGOTT VÁROS</span> (nincs összeköttetése saját HQ-val).</li>
+        </ul>
+      </li>
+      <li><strong>Műveleti jelek (Felső sávban ki-be kapcsolható):</strong> Sorszámozott mozgásnyilak (<code>1, 2...</code>), bomba ikon a tűzcsapások helyén, valamint sárga robbanás-csillag és kardok (<code>#1</code>) a még el nem döntött csatáknál.</li>
+    </ul>
+  </div>
+
+  <h2 id="supply">3. Utánpótlás-hálózat, Időjárás és Hadtáp (Ammo)</h2>
+  <div class="card">
+    <h3>3.1. Utánpótlás és Katlan-megadás (Encirclement)</h3>
+    <p>Egy város akkor kap utánpótlást, ha kizárólag baráti városokon keresztül eljut legalább egy saját <code>[HQ]</code> bázishoz. Ha egy várost elvágsz:</p>
+    <ul>
+      <li>Körváltáskor <strong>0 RP</strong> bevételt termel.</li>
+      <li>Nem vásárolható bele erősítés, erődítés vagy parancsnok, és nem használható a Pihenés gomb.</li>
+      <li>Csatában <strong>-40% harci levonást</strong> szenved el.</li>
+      <li>Télen (<code>Snow</code>) körönként <strong>10% fagyási veszteséget</strong> szenved.</li>
+      <li><span class="tag-warn">KATLAN-MEGADÁS:</span> Ha a bekerített sereg csatát veszít, és nincs szomszédos baráti város, ahová visszavonulhatna, <strong>megadja magát</strong> &ndash; a győztes megkapja a pontjai <strong>25%-át</strong> RP hadizsákmányként!</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>3.2. Időjárás-előrejelzés és Hadtáp-tartalék (Ammo)</h3>
+    <ul>
+      <li><strong>Időjárás-előrejelzés (<code>[Next: Clear/Mud/Snow]</code> a felső sávban):</strong>
+        <ul>
+          <li><strong>Nyár / Tiszta (Clear):</strong> Teljes látótávolság (24 hex), teljes légi hatékonyság.</li>
+          <li><strong>Ősz / Tavasz &ndash; Sár (Rain/Mud):</strong> Mozgáskor <strong>45% eséllyel elakadnak</strong> a csapatok (elveszik a lépésük).</li>
+          <li><strong>Tél &ndash; Hó (Snow):</strong> Csökken a látótávolság (12 hex), az elvágott csapatok fagynak.</li>
+        </ul>
+      </li>
+      <li><strong>Hadtáp-tartalék (Ammo: 0&ndash;100%):</strong> A mozgás <code>-20%</code>, a csata <code>-25%</code>, a Kényszermenet <code>-15%</code> hadtápot fogyaszt. <strong>30% alatt a sereg nem léphet tovább</strong>, védekezésben pedig <code>-25%</code> büntetést kap. Utánpótlással körönként <code>+15%</code> töltődik vissza, a <strong><code>PIHENÉS (+35%)</code></strong> gombbal pedig azonnal <code>+35%</code> nyerhető.</li>
+    </ul>
+  </div>
+  <h2 id="command">4. Erődítések, Tábornokok és Parancsnoki Kártyák</h2>
+  <div class="card">
+    <h3>4.1. Erődítés, Tábornokok és Távolsági Tűzcsapás</h3>
+    <ul>
+      <li><strong>Erődítés (<code>300 RP</code>):</strong> Lv.1 &ndash; Lv.3 szintű védelem (<code>+12% / +24% / +36%</code> Auto-Resolve bónusz, és <code>+500 / +1000 / +1500</code> extra védőpont a csatagenerátorban bunkerekre/aknamezőkre).</li>
+      <li><strong>Tábornokok (<code>500 RP</code>):</strong> Nevesített parancsnokok, akik együtt mozognak a seregtesttel:
+        <ul>
+          <li><code>Armor Ace</code>: +15% páncélos támadó/védő erő.</li>
+          <li><code>Defense Expert</code>: +15% gyalogsági védelem, és <strong>200 RP</strong> kedvezményes erődítés.</li>
+          <li><code>Artillery Master</code>: +20% tüzérségi tűzerő.</li>
+          <li><code>Logistics Master</code>: +25% extra RP bevétel az adott városból.</li>
+        </ul>
+      </li>
+      <li><strong>Tűzcsapás / Bombard (<code>200 RP</code>):</strong> Legalább <code>300 pt</code> tüzérséggel vagy légierővel rendelkező városból bombázhatsz egy szomszédos ellenséges szektort &ndash; veszteséget okoz, és <strong>1 szinttel lerombolja az erődítését</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>4.2. Parancsnoki Kártyák (1 CP) és Különleges Műveletek</h3>
+    <p>Minden oldal körönként <code>+1 Parancsnoki Pontot (CP, max. 3)</code> kap 3 taktikai kártyára:</p>
+    <ul>
+      <li><strong>Álcázás (Maskirovka):</strong> 1 körre elrejti a város valós haderejét a <em>Fog of War</em> elől.</li>
+      <li><strong>Kényszermenet (Forced March):</strong> Egy már mozgott seregtest újra léphet ugyanabban a körben (<code>-15%</code> hadtáp).</li>
+      <li><strong>Légi felderítés (Recon Flight):</strong> Felfedi egy ellenséges város pontos haderejét és parancsnokát aktív köd mellett is.</li>
+      <li><strong>Különleges műveletek (RP-ért):</strong> <em>Partizán rajtaütés</em> (350 RP &ndash; elvágja az utánpótlást), <em>Ejtőernyős deszant</em> (600 RP &ndash; elfoglal egy üres várost), <em>EW Zavarás</em> (450 RP, MBT/SW &ndash; megbénítja a védő tüzérségét és légierőjét).</li>
+    </ul>
+  </div>
+
+  <h2 id="battles">5. Csaták Lejátszása, WarCab és Veszteség-kalkulátor</h2>
+  <div class="card">
+    <ol>
+      <li><strong>1. Csatageneráló kártya:</strong> Kattints rá a sárga keretes városnál. A program a kiválasztott játék pontos menüpontjait adja meg (pl. <em>Steel Wolverines</em> esetén <code>FORCE SCALE</code>, <code>ENEMY STRENGTH %</code>, <code>READINESS</code>; <em>Combat Mission</em> esetén <code>Battle Size</code> és <code>Play Balance %</code>).</li>
+      <li><strong>AI-vásárlási trükk (Steel Panthers):</strong> Állítsd mindkét oldalt <code>HUMAN</code>-ra, vásárold meg a saját és az AI seregét is a kártya alapján, majd az 1. körben az <code>F9</code> menüben kapcsold vissza az ellenfelet <code>COMPUTER (AI)</code>-ra.</li>
+      <li><strong>2. Kézi csata rögzítése:</strong>
+        <ul>
+          <li><strong>Képernyőkép beillesztése:</strong> Nyomj <code>PrtScn</code>-t a játék végeredményénél, és illeszd be közvetlenül a beírómezők mellé!</li>
+          <li><strong>Veszteség-kalkulátor:</strong> Írd be az elveszett katonák (<em>Men</em>), járművek (<em>AFV</em>) és lövegek (<em>Art</em>) számát &ndash; a program automatikusan levonja a pontjaikat.</li>
+          <li><strong>WarCab Import (SPWW2 / SPMBT / SPWaW):</strong> Vágólapról vagy <code>.txt/.csv</code> fájlból egy kattintással betöltheted a túlélő egységlistát.</li>
+        </ul>
+      </li>
+      <li><strong>3. Automatikus csata (Auto-Resolve):</strong> Terep, tapasztalat, erődítés, parancsnok és időjárás alapján azonnal kiszámolja az eredményt.</li>
+    </ol>
+  </div>
+
+  <h2 id="editor">6. Kampányszerkesztő, Procedurális Generátor és Eszközök</h2>
+  <div class="card">
+    <ul>
+      <li><strong>OOB Roster, Idővonal és AAR Export:</strong> A felső sávból megnyithatod az összes városod hadrendi listáját, filmként visszanézheted a hadjárat alakulását (<em>Idővonal</em>), vagy <code>.txt</code> hadijelentésbe exportálhatod (<em>AAR</em>).</li>
+      <li><strong>Kampányszerkesztő (3. menüpont):</strong> Saját <code>4:3</code> arányú térképképet tölthetsz be, egérrel húzhatod a városokat, és <strong>Történelmi Esemény-triggereket</strong> (dátumhoz vagy város elfoglalásához kötött erősítéseket) állíthatsz be.</li>
+      <li><strong>Procedurális Forgatókönyv (4. menüpont):</strong> Egy kattintással generál egy katonai topográfiai térképet (szintvonalakkal, folyókkal, vasúttal, MGRS ráccsal), kiegyensúlyozott városokkal és triggerekkel.</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  Grand Campaign Command Suite v13.0 &bull; Készítette: PaedDr. Tóth Attila &bull; <a href="index.html" style="color:#e5c07b;">Vissza a főoldalra</a>
+</footer>
+
+</body>
+</html>
